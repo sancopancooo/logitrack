@@ -3,25 +3,67 @@ import { Radio, Navigation } from 'lucide-react';
 import { SHIPMENT_STATUSES } from '../data/mockShipments';
 import { CargoCategoryIcon } from './CustomIcons';
 
-const CITY_COORDS = {
-  istanbul: { name: 'İstanbul', x: 168, y: 86 },
-  kocaeli: { name: 'Kocaeli', x: 205, y: 95 },
-  bursa: { name: 'Bursa', x: 175, y: 122 },
-  izmir: { name: 'İzmir', x: 105, y: 202 },
-  eskisehir: { name: 'Eskişehir', x: 240, y: 150 },
-  ankara: { name: 'Ankara', x: 325, y: 142 },
-  antalya: { name: 'Antalya', x: 245, y: 282 },
-  konya: { name: 'Konya', x: 320, y: 235 },
-  mersin: { name: 'Mersin', x: 382, y: 295 },
-  adana: { name: 'Adana', x: 422, y: 282 },
-  kayseri: { name: 'Kayseri', x: 432, y: 192 },
-  samsun: { name: 'Samsun', x: 445, y: 74 },
-  gaziantep: { name: 'Gaziantep', x: 492, y: 286 },
-  trabzon: { name: 'Trabzon', x: 582, y: 82 },
-  diyarbakir: { name: 'Diyarbakır', x: 605, y: 245 },
-  erzurum: { name: 'Erzurum', x: 645, y: 132 },
-  van: { name: 'Van', x: 725, y: 205 },
+// 800x360 viewBox içinde gerçekçi Türkiye coğrafyasına göre konumlandırılmış iller
+export const CITY_COORDS = {
+  edirne: { name: 'Edirne', x: 74, y: 60 },
+  tekirdag: { name: 'Tekirdağ', x: 102, y: 74 },
+  istanbul: { name: 'İstanbul', x: 148, y: 76 },
+  kocaeli: { name: 'Kocaeli', x: 176, y: 84 },
+  sakarya: { name: 'Sakarya', x: 196, y: 86 },
+  bursa: { name: 'Bursa', x: 150, y: 112 },
+  balikesir: { name: 'Balıkesir', x: 118, y: 132 },
+  canakkale: { name: 'Çanakkale', x: 78, y: 114 },
+  izmir: { name: 'İzmir', x: 84, y: 186 },
+  manisa: { name: 'Manisa', x: 106, y: 174 },
+  aydin: { name: 'Aydın', x: 104, y: 218 },
+  mugla: { name: 'Muğla', x: 120, y: 252 },
+  denizli: { name: 'Denizli', x: 148, y: 224 },
+  afyon: { name: 'Afyonkarahisar', x: 198, y: 184 },
+  eskisehir: { name: 'Eskişehir', x: 214, y: 134 },
+  zonguldak: { name: 'Zonguldak', x: 244, y: 66 },
+  ankara: { name: 'Ankara', x: 296, y: 132 },
+  konya: { name: 'Konya', x: 290, y: 226 },
+  antalya: { name: 'Antalya', x: 216, y: 274 },
+  mersin: { name: 'Mersin', x: 348, y: 286 },
+  adana: { name: 'Adana', x: 392, y: 272 },
+  hatay: { name: 'Hatay', x: 416, y: 312 },
+  kahramanmaras: { name: 'Kahramanmaraş', x: 438, y: 248 },
+  gaziantep: { name: 'Gaziantep', x: 468, y: 278 },
+  sanliurfa: { name: 'Şanlıurfa', x: 526, y: 276 },
+  kayseri: { name: 'Kayseri', x: 398, y: 188 },
+  sivas: { name: 'Sivas', x: 454, y: 146 },
+  samsun: { name: 'Samsun', x: 420, y: 66 },
+  ordu: { name: 'Ordu', x: 472, y: 76 },
+  trabzon: { name: 'Trabzon', x: 540, y: 78 },
+  rize: { name: 'Rize', x: 572, y: 74 },
+  malatya: { name: 'Malatya', x: 500, y: 204 },
+  elazig: { name: 'Elazığ', x: 542, y: 194 },
+  diyarbakir: { name: 'Diyarbakır', x: 586, y: 232 },
+  mardin: { name: 'Mardin', x: 604, y: 268 },
+  erzurum: { name: 'Erzurum', x: 618, y: 124 },
+  kars: { name: 'Kars', x: 682, y: 102 },
+  agri: { name: 'Ağrı', x: 702, y: 146 },
+  van: { name: 'Van', x: 706, y: 204 },
 };
+
+const MAJOR_LABELS = new Set([
+  'İstanbul',
+  'İzmir',
+  'Bursa',
+  'Ankara',
+  'Antalya',
+  'Konya',
+  'Mersin',
+  'Adana',
+  'Kayseri',
+  'Gaziantep',
+  'Samsun',
+  'Trabzon',
+  'Diyarbakır',
+  'Erzurum',
+  'Van',
+  'Edirne',
+]);
 
 function normalizeTr(text) {
   return String(text || '')
@@ -44,7 +86,16 @@ function resolveCityCoord(rawLocation) {
       return coord;
     }
   }
-  return CITY_COORDS.ankara;
+  // Bilinmeyen bir şehir adı girilirse metne göre deterministik bir koordinat üret
+  let hash = 0;
+  for (let i = 0; i < norm.length; i += 1) {
+    hash = (hash * 31 + norm.charCodeAt(i)) % 10000;
+  }
+  return {
+    name: rawLocation || 'Merkez',
+    x: 150 + (hash % 480),
+    y: 100 + ((hash >> 3) % 160),
+  };
 }
 
 function buildCurvePath(from, to) {
@@ -53,9 +104,9 @@ function buildCurvePath(from, to) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const dist = Math.hypot(dx, dy) || 1;
-  const offset = Math.min(45, dist * 0.22);
+  const offset = Math.min(42, dist * 0.2);
   const cx = mx - (dy / dist) * offset;
-  const cy = my + (dx / dist) * offset - 12;
+  const cy = my + (dx / dist) * offset - 10;
   return `M ${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
 }
 
@@ -73,9 +124,9 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
           </span>
           <h2 className="text-sm font-semibold tracking-wide text-white">
-            Canlı Rota & Filo Takip Haritası
+            Canlı Türkiye Rota & Filo Takip Haritası
           </h2>
-          <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300 border border-sky-500/30">
+          <span className="rounded-full border border-sky-500/30 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
             {activeCount} Aktif Araç
           </span>
         </div>
@@ -109,12 +160,12 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
                 <path
                   d="M 32 0 L 0 0 0 32"
                   fill="none"
-                  stroke="rgba(148, 163, 184, 0.07)"
+                  stroke="rgba(148, 163, 184, 0.06)"
                   strokeWidth="1"
                 />
               </pattern>
               <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feGaussianBlur stdDeviation="2.8" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -124,31 +175,66 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
 
             <rect width="800" height="360" fill="url(#mapGrid)" rx="12" />
 
-            {/* Stilize Türkiye Lojistik Sınır Silueti */}
+            {/* Gerçekçi Türkiye Anadolu + Trakya Silueti */}
             <path
-              d="M 78 95 L 122 72 L 165 76 L 210 72 L 265 68 L 340 58 L 415 54 L 485 68 L 560 72 L 642 64 L 718 82 L 752 122 L 742 175 L 756 225 L 718 266 L 652 272 L 585 282 L 520 298 L 465 304 L 422 296 L 385 312 L 325 305 L 258 296 L 195 288 L 122 272 L 88 228 L 82 176 L 96 135 Z"
-              fill="rgba(30, 41, 59, 0.72)"
-              stroke="rgba(56, 189, 248, 0.25)"
+              d="M 52 54 L 84 44 L 116 52 L 138 62 L 146 72 L 134 80 L 116 84 L 94 94 L 74 102 L 60 90 L 54 70 Z"
+              fill="rgba(30, 41, 59, 0.78)"
+              stroke="rgba(56, 189, 248, 0.32)"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 150 74 L 176 72 L 210 66 L 248 56 L 288 46 L 332 48 L 368 42 L 404 54 L 434 62 L 478 68 L 522 72 L 568 68 L 614 56 L 648 64 L 682 78 L 716 96 L 738 118 L 728 148 L 746 174 L 742 204 L 754 234 L 732 254 L 696 264 L 652 268 L 616 276 L 568 282 L 518 286 L 468 292 L 432 296 L 424 326 L 404 326 L 402 294 L 382 284 L 348 294 L 316 306 L 284 304 L 254 282 L 216 282 L 184 294 L 154 276 L 116 272 L 88 258 L 74 236 L 82 212 L 68 194 L 76 172 L 64 152 L 66 128 L 82 114 L 106 106 L 132 102 L 146 92 L 150 74 Z"
+              fill="rgba(30, 41, 59, 0.78)"
+              stroke="rgba(56, 189, 248, 0.32)"
               strokeWidth="1.5"
               strokeLinejoin="round"
             />
 
+            {/* Tuz Gölü ve Van Gölü detayları */}
+            <ellipse
+              cx="316"
+              cy="178"
+              rx="10"
+              ry="16"
+              transform="rotate(-18 316 178)"
+              fill="rgba(15, 23, 42, 0.85)"
+              stroke="rgba(56, 189, 248, 0.22)"
+              strokeWidth="1"
+            />
+            <path
+              d="M 664 196 C 676 188, 696 190, 702 202 C 706 212, 692 220, 676 218 C 662 216, 654 204, 664 196 Z"
+              fill="rgba(15, 23, 42, 0.85)"
+              stroke="rgba(56, 189, 248, 0.25)"
+              strokeWidth="1"
+            />
+
             {/* Sabit Lojistik Hub Noktaları */}
-            {Object.values(CITY_COORDS).map((city) => (
-              <g key={city.name} className="pointer-events-none">
-                <circle cx={city.x} cy={city.y} r="2.5" fill="rgba(148, 163, 184, 0.45)" />
-                <text
-                  x={city.x}
-                  y={city.y + 12}
-                  textAnchor="middle"
-                  fontSize="9"
-                  fill="rgba(148, 163, 184, 0.65)"
-                  fontFamily="ui-sans-serif, system-ui, sans-serif"
-                >
-                  {city.name}
-                </text>
-              </g>
-            ))}
+            {Object.values(CITY_COORDS).map((city) => {
+              const showLabel = MAJOR_LABELS.has(city.name);
+              return (
+                <g key={city.name} className="pointer-events-none">
+                  <circle
+                    cx={city.x}
+                    cy={city.y}
+                    r={showLabel ? 2.5 : 1.6}
+                    fill={showLabel ? 'rgba(148, 163, 184, 0.55)' : 'rgba(148, 163, 184, 0.25)'}
+                  />
+                  {showLabel && (
+                    <text
+                      x={city.x}
+                      y={city.y + 12}
+                      textAnchor="middle"
+                      fontSize="8.5"
+                      fill="rgba(148, 163, 184, 0.72)"
+                      fontFamily="ui-sans-serif, system-ui, sans-serif"
+                    >
+                      {city.name}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
 
             {/* Sevkiyat Rotaları */}
             {shipments.map((item) => {
@@ -196,13 +282,13 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
 
                   {item.status === 'in_transit' && (
                     <g filter="url(#glow)">
-                      <circle r="5.5" fill="#38BDF8" fillOpacity="0.35">
-                        <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+                      <circle r="5.5" fill="#38BDF8" fillOpacity="0.32">
+                        <animateMotion dur="22s" repeatCount="indefinite" rotate="auto">
                           <mpath href={`#${pathId}`} />
                         </animateMotion>
                       </circle>
-                      <circle r="3" fill="#FFFFFF">
-                        <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+                      <circle r="2.8" fill="#FFFFFF">
+                        <animateMotion dur="22s" repeatCount="indefinite" rotate="auto">
                           <mpath href={`#${pathId}`} />
                         </animateMotion>
                       </circle>

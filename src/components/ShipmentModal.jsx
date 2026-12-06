@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { CARGO_CATEGORIES, PRIORITIES, SHIPMENT_STATUSES } from '../data/mockShipments';
+import { CITY_COORDS } from './LiveRouteMap';
+
+const CITY_NAMES = Object.values(CITY_COORDS).map((c) => c.name);
 
 function generateTrackingCode() {
   return `TR-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -164,6 +167,7 @@ export default function ShipmentModal({ isOpen, onClose, onAdd }) {
               <input
                 type="text"
                 name="origin"
+                list="tr-cities"
                 placeholder="Örn: İstanbul (Tuzla)"
                 value={formData.origin}
                 onChange={handleChange}
@@ -178,12 +182,19 @@ export default function ShipmentModal({ isOpen, onClose, onAdd }) {
               <input
                 type="text"
                 name="destination"
+                list="tr-cities"
                 placeholder="Örn: Ankara (Ostim)"
                 value={formData.destination}
                 onChange={handleChange}
                 className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
+
+            <datalist id="tr-cities">
+              {CITY_NAMES.map((city) => (
+                <option key={city} value={city} />
+              ))}
+            </datalist>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

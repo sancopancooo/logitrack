@@ -73,7 +73,10 @@ export default function App() {
 
   const handleAddShipment = (newShipment) => {
     setShipments((prev) => [newShipment, ...prev]);
-    showToast(`${newShipment.trackingCode} sevkiyatı oluşturuldu.`);
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setShowMap(true);
+    showToast(`${newShipment.trackingCode} sevkiyatı oluşturuldu ve haritaya eklendi.`);
   };
 
   const handleStatusChange = (id, newStatus) => {
