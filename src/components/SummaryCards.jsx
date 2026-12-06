@@ -13,14 +13,14 @@ export default function SummaryCards({ shipments }) {
       value: totalCount,
       subtitle: `${(totalWeight / 1000).toFixed(1)} ton toplam yük`,
       icon: Package,
-      iconBg: 'bg-indigo-100 text-indigo-600',
+      iconBg: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400',
     },
     {
       title: 'Aktif / Yolda',
       value: inTransitCount,
       subtitle: 'Güzergahtaki araçlar',
       icon: Truck,
-      iconBg: 'bg-sky-100 text-sky-600',
+      iconBg: 'bg-sky-100 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400',
     },
     {
       title: 'Teslim Edildi',
@@ -30,14 +30,14 @@ export default function SummaryCards({ shipments }) {
           ? `%${Math.round((deliveredCount / totalCount) * 100)} tamamlanma`
           : 'Henüz kayıt yok',
       icon: CheckCircle2,
-      iconBg: 'bg-emerald-100 text-emerald-600',
+      iconBg: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
     },
     {
       title: 'Toplam Navlun',
       value: `₺${totalCost.toLocaleString('tr-TR')}`,
       subtitle: 'Kayıtlı sevkiyat bedeli',
       icon: Wallet,
-      iconBg: 'bg-amber-100 text-amber-600',
+      iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',
     },
   ];
 
@@ -48,20 +48,22 @@ export default function SummaryCards({ shipments }) {
         return (
           <div
             key={card.title}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:shadow-md"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {card.title}
                 </p>
-                <p className="mt-2 text-2xl font-bold text-slate-900">{card.value}</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
+                  {card.value}
+                </p>
               </div>
               <div className={`rounded-lg p-2.5 ${card.iconBg}`}>
                 <Icon className="h-5 w-5" />
               </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500">{card.subtitle}</p>
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{card.subtitle}</p>
           </div>
         );
       })}

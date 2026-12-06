@@ -10,12 +10,13 @@ Modern web geliştirme ve yapay zeka destekli geliştirme prensipleriyle hazırl
 
 ## Özellikler
 - **KPI Özet Kartları:** Toplam sevkiyat sayısı, aktif/yolda olan araçlar, teslim edilme oranı, toplam yük tonajı ve toplam navlun tutarını anlık hesaplar.
-- **Çift Görünüm Modu (Kanban & Tablo):** Sevkiyatları `Hazırlanıyor`, `Yolda` ve `Teslim Edildi` sütunlarında Kanban kartları olarak veya detaylı tablo görünümünde yönetme.
-- **Tek Tıkla Durum Güncelleme:** Kanban kartlarında `İlerle` / `Geri` butonlarıyla, tablo görünümünde ise durum seçicisiyle sevkiyat aşamasını güncelleme.
-- **Yeni Sevkiyat Ekleme Formu:** Otomatik takip kodu üretimi ve form doğrulamasıyla yeni yük/araç kaydı oluşturma.
-- **Anlık Arama ve Kategori Filtreleme:** Takip kodu, çıkış/varış şehri, plaka, sürücü adı ve yük kategorisine göre filtreleme.
+- **Sürükle-Bırak (Drag & Drop) Kanban & Tablo Görünümü:** Sevkiyatları `Hazırlanıyor`, `Yolda` ve `Teslim Edildi` sütunları arasında sürükleyip bırakarak veya tablo üzerinden yönetme.
+- **Detay & Düzenleme Çekmecesi (Drawer) ve Zaman Çizelgesi:** Herhangi bir sevkiyata tıklayarak bilgileri düzenleme, operasyon notu ekleme ve durum geçmişi zaman çizelgesini görüntüleme.
+- **Öncelik Seviyeleri:** `Normal`, `Acil` ve `Hassas Yük` rozetleri ile kritik sevkiyatları öne çıkarma.
+- **Analiz Paneli & Sıralama:** Kategori bazlı navlun dağılımı, operasyon aşamaları özeti ve navlun/ağırlık/tarih bazlı sıralama.
+- **CSV Dışa Aktarma & Yazdırılabilir Sevk İrsaliyesi:** Filtrelenmiş listeyi Excel uyumlu `.csv` olarak indirme veya tek tıkla yazdırılabilir sevk irsaliyesi alma.
+- **Karanlık Mod (Dark Mode) & Toast Bildirimleri:** Kalıcı tema seçimi ve silme işlemlerinde *"Geri Al"* destekli anlık bildirimler.
 - **LocalStorage Kalıcılığı:** Tüm veriler tarayıcı `localStorage` alanında saklanır; sayfa yenilense bile kaybolmaz.
-- **Örnek Veri Sıfırlama:** Tek tıkla başlangıç verilerine dönme imkanı.
 
 ## Kullanılan Teknolojiler
 - **React 19** & **Vite** — Hızlı geliştirme ve modüler bileşen mimarisi

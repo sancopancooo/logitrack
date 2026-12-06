@@ -2,46 +2,69 @@ export const SHIPMENT_STATUSES = [
   {
     id: 'preparing',
     label: 'Hazırlanıyor',
-    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60',
     dotClass: 'bg-amber-500',
-    columnBg: 'bg-amber-50/40 border-amber-200/70',
+    columnBg: 'bg-amber-50/40 border-amber-200/70 dark:bg-amber-950/15 dark:border-amber-900/40',
   },
   {
     id: 'in_transit',
     label: 'Yolda',
-    badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+    badgeClass: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60',
     dotClass: 'bg-sky-500',
-    columnBg: 'bg-sky-50/40 border-sky-200/70',
+    columnBg: 'bg-sky-50/40 border-sky-200/70 dark:bg-sky-950/15 dark:border-sky-900/40',
   },
   {
     id: 'delivered',
     label: 'Teslim Edildi',
-    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
     dotClass: 'bg-emerald-500',
-    columnBg: 'bg-emerald-50/40 border-emerald-200/70',
+    columnBg: 'bg-emerald-50/40 border-emerald-200/70 dark:bg-emerald-950/15 dark:border-emerald-900/40',
   },
 ];
 
 export const CARGO_CATEGORIES = [
   {
     name: 'Elektronik',
-    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60',
+    barColor: 'bg-indigo-500',
   },
   {
     name: 'Gıda & Soğuk Zincir',
-    badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+    badgeClass: 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60',
+    barColor: 'bg-teal-500',
   },
   {
     name: 'Tekstil',
-    badgeClass: 'bg-pink-50 text-pink-700 border-pink-200',
+    badgeClass: 'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/60 dark:text-pink-300 dark:border-pink-800/60',
+    barColor: 'bg-pink-500',
   },
   {
     name: 'Sanayi & Yedek Parça',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    barColor: 'bg-slate-500',
   },
   {
     name: 'Medikal',
-    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60',
+    barColor: 'bg-rose-500',
+  },
+];
+
+export const PRIORITIES = [
+  {
+    id: 'normal',
+    label: 'Normal',
+    badgeClass: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  },
+  {
+    id: 'urgent',
+    label: 'Acil',
+    badgeClass: 'bg-rose-100 text-rose-700 border-rose-200 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/60',
+  },
+  {
+    id: 'fragile',
+    label: 'Hassas Yük',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/60',
   },
 ];
 
@@ -52,12 +75,18 @@ export const INITIAL_SHIPMENTS = [
     origin: 'İstanbul (Tuzla)',
     destination: 'Ankara (Ostim)',
     category: 'Sanayi & Yedek Parça',
+    priority: 'normal',
     weightKg: 1450,
     cost: 12800,
     vehicle: '34 LGT 482',
     driver: 'Ahmet Yılmaz',
     status: 'in_transit',
+    notes: 'Rampa 3 üzerinden yükleme tamamlandı, varış öncesi 1 saat kala aranacak.',
     createdAt: '2026-12-05T09:30:00Z',
+    history: [
+      { status: 'preparing', timestamp: '2026-12-05T09:30:00Z', note: 'Sevkiyat kaydı oluşturuldu.' },
+      { status: 'in_transit', timestamp: '2026-12-05T13:15:00Z', note: 'Araç Tuzla depodan çıkış yaptı.' },
+    ],
   },
   {
     id: 'shp-2',
@@ -65,12 +94,17 @@ export const INITIAL_SHIPMENTS = [
     origin: 'İzmir (Kemalpaşa)',
     destination: 'Bursa (Nilüfer)',
     category: 'Elektronik',
+    priority: 'fragile',
     weightKg: 620,
     cost: 8400,
     vehicle: '35 KRG 109',
     driver: 'Mehmet Demir',
     status: 'preparing',
+    notes: 'Paletler streç film ve köşe koruyucu ile sabitlenmeli.',
     createdAt: '2026-12-06T08:15:00Z',
+    history: [
+      { status: 'preparing', timestamp: '2026-12-06T08:15:00Z', note: 'Sevkiyat kaydı oluşturuldu.' },
+    ],
   },
   {
     id: 'shp-3',
@@ -78,12 +112,19 @@ export const INITIAL_SHIPMENTS = [
     origin: 'Mersin (Liman)',
     destination: 'Konya (Organize)',
     category: 'Gıda & Soğuk Zincir',
+    priority: 'urgent',
     weightKg: 3200,
     cost: 18500,
     vehicle: '33 FRG 774',
     driver: 'Caner Kaya',
     status: 'delivered',
+    notes: 'Frigorifik araç +4°C sabit sıcaklıkta teslim edildi.',
     createdAt: '2026-12-04T14:20:00Z',
+    history: [
+      { status: 'preparing', timestamp: '2026-12-04T14:20:00Z', note: 'Sevkiyat kaydı oluşturuldu.' },
+      { status: 'in_transit', timestamp: '2026-12-04T17:00:00Z', note: 'Mersin liman çıkışı yapıldı.' },
+      { status: 'delivered', timestamp: '2026-12-05T08:45:00Z', note: 'Alıcı imzası ile teslim tamamlandı.' },
+    ],
   },
   {
     id: 'shp-4',
@@ -91,12 +132,18 @@ export const INITIAL_SHIPMENTS = [
     origin: 'Gaziantep (Başpınar)',
     destination: 'İstanbul (Hadımköy)',
     category: 'Tekstil',
+    priority: 'normal',
     weightKg: 2100,
     cost: 21400,
     vehicle: '27 TXT 305',
     driver: 'Emre Şahin',
     status: 'in_transit',
+    notes: '42 koli askılı ve paketli ürün.',
     createdAt: '2026-12-05T16:45:00Z',
+    history: [
+      { status: 'preparing', timestamp: '2026-12-05T16:45:00Z', note: 'Sevkiyat kaydı oluşturuldu.' },
+      { status: 'in_transit', timestamp: '2026-12-05T21:10:00Z', note: 'Otoyol güzergahında ilerliyor.' },
+    ],
   },
   {
     id: 'shp-5',
@@ -104,11 +151,16 @@ export const INITIAL_SHIPMENTS = [
     origin: 'Ankara (Sincan)',
     destination: 'Antalya (Muratpaşa)',
     category: 'Medikal',
+    priority: 'urgent',
     weightKg: 380,
     cost: 9600,
     vehicle: '06 MED 912',
     driver: 'Selin Arslan',
     status: 'preparing',
+    notes: 'Acil hastane tedarik sevkiyatı.',
     createdAt: '2026-12-06T10:00:00Z',
+    history: [
+      { status: 'preparing', timestamp: '2026-12-06T10:00:00Z', note: 'Sevkiyat kaydı oluşturuldu.' },
+    ],
   },
 ];
