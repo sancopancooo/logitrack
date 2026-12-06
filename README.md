@@ -3,11 +3,9 @@
 Modern web geliştirme ve yapay zeka destekli geliştirme prensipleriyle hazırlanmış, lojistik operasyonlarını ve sevkiyat süreçlerini yönetmeyi sağlayan etkileşimli web uygulaması.
 
 ## Canlı Demo
-> Projeyi Netlify veya Vercel üzerinden yayınladıktan sonra canlı bağlantıyı buraya ekleyin:
-- **Canlı Link:** `https://logitrack-demo.netlify.app` *(örnek — kendi yayın linkinizle güncelleyin)*
+- **Canlı Link:** https://logitrack-ten-eta.vercel.app/
 
 ## Ekran Görüntüsü
-> Uygulama çalışırken (`npm run dev`) ekran görüntüsü alıp `screenshots/dashboard.png` olarak kaydedin.
 ![LogiTrack Ana Paneli](./screenshots/dashboard.png)
 
 ## Özellikler
