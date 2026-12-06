@@ -15,10 +15,11 @@ import WaybillModal from './components/WaybillModal';
 import Toast from './components/Toast';
 
 export default function App() {
-  const [shipments, setShipments] = useLocalStorage('logitrack_shipments_v2', INITIAL_SHIPMENTS);
+  const [shipments, setShipments] = useLocalStorage('logitrack_shipments_v3', INITIAL_SHIPMENTS);
   const [darkMode, setDarkMode] = useLocalStorage('logitrack_dark_mode', false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedLeg, setSelectedLeg] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
   const [viewMode, setViewMode] = useState('kanban');
   const [showMap, setShowMap] = useState(true);
@@ -50,6 +51,8 @@ export default function App() {
     const filtered = shipments.filter((item) => {
       const matchesCategory =
         selectedCategory === 'all' || item.category === selectedCategory;
+      const matchesLeg =
+        selectedLeg === 'all' || (item.legType || 'direct') === selectedLeg;
       const matchesQuery =
         !query ||
         item.trackingCode.toLowerCase().includes(query) ||
@@ -57,7 +60,7 @@ export default function App() {
         item.destination.toLowerCase().includes(query) ||
         item.vehicle.toLowerCase().includes(query) ||
         item.driver.toLowerCase().includes(query);
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesLeg && matchesQuery;
     });
 
     return [...filtered].sort((a, b) => {
@@ -65,7 +68,7 @@ export default function App() {
       if (sortBy === 'weight_desc') return Number(b.weightKg || 0) - Number(a.weightKg || 0);
       return new Date(b.createdAt) - new Date(a.createdAt);
     });
-  }, [shipments, searchQuery, selectedCategory, sortBy]);
+  }, [shipments, searchQuery, selectedCategory, selectedLeg, sortBy]);
 
   const getStatusLabel = (statusId) => {
     return SHIPMENT_STATUSES.find((s) => s.id === statusId)?.label || statusId;
@@ -75,6 +78,7 @@ export default function App() {
     setShipments((prev) => [newShipment, ...prev]);
     setSearchQuery('');
     setSelectedCategory('all');
+    setSelectedLeg('all');
     setShowMap(true);
     showToast(`${newShipment.trackingCode} sevkiyatı oluşturuldu ve haritaya eklendi.`);
   };
@@ -145,6 +149,7 @@ export default function App() {
     setShipments(INITIAL_SHIPMENTS);
     setSearchQuery('');
     setSelectedCategory('all');
+    setSelectedLeg('all');
     setSortBy('newest');
     showToast('Örnek sevkiyat verileri yüklendi.');
   };
@@ -206,7 +211,7 @@ export default function App() {
                 LogiTrack
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Lojistik & Sevkiyat Takip Paneli
+                Karayolu İlk & Son Taşıma Takip Paneli
               </p>
             </div>
           </div>
@@ -250,6 +255,8 @@ export default function App() {
           onSearchChange={setSearchQuery}
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
+          selectedLeg={selectedLeg}
+          onLegChange={setSelectedLeg}
           sortBy={sortBy}
           onSortChange={setSortBy}
           viewMode={viewMode}

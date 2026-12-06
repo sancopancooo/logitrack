@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, Clock, Save, Printer, Trash2 } from 'lucide-react';
-import { CARGO_CATEGORIES, PRIORITIES, SHIPMENT_STATUSES } from '../data/mockShipments';
+import { CARGO_CATEGORIES, PRIORITIES, SHIPMENT_STATUSES, TRANSPORT_LEGS } from '../data/mockShipments';
 
 export default function ShipmentDrawer({
   shipment,
@@ -15,6 +15,7 @@ export default function ShipmentDrawer({
     if (shipment) {
       setForm({
         ...shipment,
+        legType: shipment.legType || 'direct',
         priority: shipment.priority || 'normal',
         notes: shipment.notes || '',
       });
@@ -74,7 +75,7 @@ export default function ShipmentDrawer({
         </div>
 
         <form onSubmit={handleSubmit} className="flex-1 space-y-5 overflow-y-auto p-6">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
                 Durum
@@ -88,6 +89,24 @@ export default function ShipmentDrawer({
                 {SHIPMENT_STATUSES.map((st) => (
                   <option key={st.id} value={st.id}>
                     {st.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                Taşıma Bacağı
+              </label>
+              <select
+                name="legType"
+                value={form.legType}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              >
+                {TRANSPORT_LEGS.map((leg) => (
+                  <option key={leg.id} value={leg.id}>
+                    {leg.label}
                   </option>
                 ))}
               </select>

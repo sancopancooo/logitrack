@@ -11,7 +11,7 @@ import {
   GripVertical,
   Printer,
 } from 'lucide-react';
-import { SHIPMENT_STATUSES, CARGO_CATEGORIES, PRIORITIES } from '../data/mockShipments';
+import { SHIPMENT_STATUSES, CARGO_CATEGORIES, PRIORITIES, TRANSPORT_LEGS } from '../data/mockShipments';
 import { CargoCategoryIcon } from './CustomIcons';
 
 const STATUS_ORDER = SHIPMENT_STATUSES.map((s) => s.id);
@@ -23,6 +23,10 @@ function getCategoryBadge(categoryName) {
 
 function getPriorityInfo(priorityId) {
   return PRIORITIES.find((p) => p.id === priorityId) || PRIORITIES[0];
+}
+
+function getLegInfo(legId) {
+  return TRANSPORT_LEGS.find((l) => l.id === legId) || TRANSPORT_LEGS[2];
 }
 
 export default function KanbanBoard({
@@ -107,6 +111,7 @@ export default function KanbanBoard({
                   const nextStatus =
                     currentIndex < STATUS_ORDER.length - 1 ? STATUS_ORDER[currentIndex + 1] : null;
                   const priority = getPriorityInfo(item.priority);
+                  const legInfo = getLegInfo(item.legType);
                   const isDragging = draggedId === item.id;
 
                   return (
@@ -144,7 +149,15 @@ export default function KanbanBoard({
                         </span>
                       </div>
 
-                      <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${legInfo.badgeClass}`}
+                        >
+                          {legInfo.label}
+                        </span>
+                      </div>
+
+                      <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
                         <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
                         <span className="truncate">{item.origin}</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-indigo-500" />

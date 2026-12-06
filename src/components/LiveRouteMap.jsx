@@ -1,10 +1,26 @@
 import { useState, useMemo } from 'react';
 import { Radio, Navigation } from 'lucide-react';
-import { SHIPMENT_STATUSES } from '../data/mockShipments';
+import { SHIPMENT_STATUSES, TRANSPORT_LEGS } from '../data/mockShipments';
 import { TURKEY_PROVINCES, TURKEY_CITY_COORDS } from '../data/turkeyGeoData';
 import { CargoCategoryIcon } from './CustomIcons';
 
 export { TURKEY_CITY_COORDS as CITY_COORDS };
+
+const LOCATION_ALIASES = {
+  halkali: 'istanbul',
+  hadimkoy: 'istanbul',
+  tuzla: 'istanbul',
+  kosekoy: 'kocaeli',
+  gebze: 'kocaeli',
+  ostim: 'ankara',
+  sincan: 'ankara',
+  marsandiz: 'ankara',
+  milas: 'mugla',
+  bodrum: 'mugla',
+  baspinar: 'gaziantep',
+  bicerova: 'izmir',
+  alsancak: 'izmir',
+};
 
 function normalizeTr(text) {
   return String(text || '')
@@ -23,6 +39,11 @@ function normalizeTr(text) {
 
 function resolveCityCoord(rawLocation) {
   const norm = normalizeTr(rawLocation);
+  for (const [alias, cityKey] of Object.entries(LOCATION_ALIASES)) {
+    if (norm.includes(alias) && TURKEY_CITY_COORDS[cityKey]) {
+      return TURKEY_CITY_COORDS[cityKey];
+    }
+  }
   for (const [key, coord] of Object.entries(TURKEY_CITY_COORDS)) {
     if (norm.includes(key)) {
       return coord;
@@ -69,7 +90,7 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
           </span>
           <h2 className="text-sm font-semibold tracking-wide text-slate-800 dark:text-slate-100">
-            Türkiye Lojistik Koridoru & Canlı Filo Haritası
+            Karayolu İlk & Son Taşıma Haritası (Terminal ↔ Fabrika / Depo)
           </h2>
           <span className="rounded-full border border-amber-300/70 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:border-amber-700/60 dark:bg-amber-950/60 dark:text-amber-300">
             {activeCount} Aktif Araç
@@ -280,6 +301,8 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
               shipments.map((item) => {
                 const statusInfo =
                   SHIPMENT_STATUSES.find((s) => s.id === item.status) || SHIPMENT_STATUSES[0];
+                const legInfo =
+                  TRANSPORT_LEGS.find((l) => l.id === item.legType) || TRANSPORT_LEGS[2];
                 const isHovered = hoveredId === item.id;
 
                 return (
@@ -315,13 +338,15 @@ export default function LiveRouteMap({ shipments, onSelectShipment }) {
                     </div>
 
                     <div className="flex shrink-0 flex-col items-end gap-1">
+                      <span
+                        className={`rounded-full border px-1.5 py-0.5 text-[9px] font-semibold ${legInfo.badgeClass}`}
+                      >
+                        {legInfo.label}
+                      </span>
                       <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-600 dark:text-slate-300">
                         <span className={`h-1.5 w-1.5 rounded-full ${statusInfo.dotClass}`} />
                         {statusInfo.label}
                       </span>
-                      {item.status === 'in_transit' && (
-                        <Navigation className="h-3 w-3 text-amber-500" />
-                      )}
                     </div>
                   </button>
                 );
