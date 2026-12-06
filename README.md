@@ -9,6 +9,8 @@ Modern web geliştirme ve yapay zeka destekli geliştirme prensipleriyle hazırl
 ![LogiTrack Ana Paneli](./screenshots/dashboard.png)
 
 ## Özellikler
+- **Canlı Türkiye Rota & Filo Haritası:** Sevkiyat güzergahlarını stilize Türkiye haritası üzerinde eğrisel rotalarla gösterir; aktif (`Yolda`) araçlar rota boyunca canlı animasyonla ilerler.
+- **Özel Üretilmiş SVG Lojistik İkonları:** Özel LogiTrack marka logosu, kategori bazlı vektörel kargo ikonları (Elektronik, Soğuk Zincir, Tekstil, Medikal, Sanayi) ve durum ikonları.
 - **KPI Özet Kartları:** Toplam sevkiyat sayısı, aktif/yolda olan araçlar, teslim edilme oranı, toplam yük tonajı ve toplam navlun tutarını anlık hesaplar.
 - **Sürükle-Bırak (Drag & Drop) Kanban & Tablo Görünümü:** Sevkiyatları `Hazırlanıyor`, `Yolda` ve `Teslim Edildi` sütunları arasında sürükleyip bırakarak veya tablo üzerinden yönetme.
 - **Detay & Düzenleme Çekmecesi (Drawer) ve Zaman Çizelgesi:** Herhangi bir sevkiyata tıklayarak bilgileri düzenleme, operasyon notu ekleme ve durum geçmişi zaman çizelgesini görüntüleme.

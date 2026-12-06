@@ -1,9 +1,11 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Truck, Plus, Sun, Moon } from 'lucide-react';
+import { Plus, Sun, Moon } from 'lucide-react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { INITIAL_SHIPMENTS, SHIPMENT_STATUSES } from './data/mockShipments';
+import { BrandLogoIcon } from './components/CustomIcons';
 import SummaryCards from './components/SummaryCards';
 import FilterBar from './components/FilterBar';
+import LiveRouteMap from './components/LiveRouteMap';
 import AnalyticsPanel from './components/AnalyticsPanel';
 import KanbanBoard from './components/KanbanBoard';
 import ShipmentTable from './components/ShipmentTable';
@@ -19,6 +21,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
   const [viewMode, setViewMode] = useState('kanban');
+  const [showMap, setShowMap] = useState(true);
   const [showAnalytics, setShowAnalytics] = useState(false);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -194,9 +197,7 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
-              <Truck className="h-5 w-5" />
-            </div>
+            <BrandLogoIcon className="h-10 w-10 shrink-0 drop-shadow-xs" />
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 LogiTrack
@@ -232,6 +233,13 @@ export default function App() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         <SummaryCards shipments={shipments} />
 
+        {showMap && (
+          <LiveRouteMap
+            shipments={filteredShipments}
+            onSelectShipment={setSelectedShipment}
+          />
+        )}
+
         {showAnalytics && <AnalyticsPanel shipments={filteredShipments} />}
 
         <FilterBar
@@ -243,6 +251,8 @@ export default function App() {
           onSortChange={setSortBy}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
+          showMap={showMap}
+          onToggleMap={() => setShowMap((prev) => !prev)}
           showAnalytics={showAnalytics}
           onToggleAnalytics={() => setShowAnalytics((prev) => !prev)}
           onExportCsv={handleExportCsv}

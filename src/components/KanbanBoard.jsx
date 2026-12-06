@@ -12,6 +12,7 @@ import {
   Printer,
 } from 'lucide-react';
 import { SHIPMENT_STATUSES, CARGO_CATEGORIES, PRIORITIES } from '../data/mockShipments';
+import { CargoCategoryIcon } from './CustomIcons';
 
 const STATUS_ORDER = SHIPMENT_STATUSES.map((s) => s.id);
 
@@ -134,10 +135,11 @@ export default function KanbanBoard({
                           )}
                         </div>
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getCategoryBadge(
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getCategoryBadge(
                             item.category
                           )}`}
                         >
+                          <CargoCategoryIcon category={item.category} className="h-3 w-3" />
                           {item.category}
                         </span>
                       </div>
